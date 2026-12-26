@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shree Krishna Temple – daily timings, festivals, gallery and contact details.">
+<meta name="theme-color" content="#3B2663">
+<title>Shree Krishna Temple</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="hero.jpeg" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pinyon+Script&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Theme: soft spiritual (cream, saffron, soft plum) ---------- */
+:root{
+  --bg:#FFF9F0;--bg-2:#FBF1E4;--card:#fff;--line:#EFE3D3;
+  --saffron:#E8833A;--saffron-d:#C96A25;--gold:#E9B44C;
+  --plum:#3B2663;--plum-d:#2A1A4A;
+  --ink:#2E2438;--muted:#6B6176;
+  --sans:"Inter","Noto Sans Devanagari",system-ui,sans-serif;
+  --script:"Pinyon Script","Brush Script MT",cursive;
+  --r:16px;--shadow:0 10px 30px rgba(59,38,99,.10);
+  --pad:clamp(56px,9vw,104px);
+  --hdr:64px;
+  --txt-shadow:0 1px 6px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hdr)}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+section{padding:var(--pad) 0}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin-bottom:clamp(28px,5vw,44px);color:var(--plum)}
+h2::after{content:"";display:block;width:56px;height:3px;margin-top:12px;border-radius:3px;background:linear-gradient(90deg,var(--saffron),var(--gold))}
+#about,#schedule,#gallery,footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
+
+/* ---------- Header (mobile-first) ---------- */
+header{position:fixed;inset:0 0 auto;z-index:30;transition:background .35s ease,box-shadow .35s ease,backdrop-filter .35s ease}
+header.solid{background:rgba(255,249,240,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(59,38,99,.12)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--hdr)}
+.logo{font:400 1.9rem/1 var(--script);color:#fff;text-decoration:none;letter-spacing:0;transition:color .3s}
+nav{display:flex;align-items:center;gap:14px}
+.links{display:none;position:absolute;top:var(--hdr);left:12px;right:12px;flex-direction:column;gap:2px;padding:10px;background:var(--bg);border-radius:var(--r);box-shadow:var(--shadow)}
+.links.open{display:flex}
+.links a{color:var(--ink);text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:11px 14px;border-radius:10px;transition:color .25s,background .25s}
+.links a:hover{background:var(--bg-2);color:var(--saffron-d)}
+.burger{background:none;border:0;color:#fff;font-size:1.6rem;line-height:1;transition:color .3s}
+.lang{position:relative}
+.lang>button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:4px 12px;font:600 .75rem var(--sans);transition:.3s}
+.lang ul{display:none;position:absolute;right:0;top:42px;list-style:none;padding:8px 0;background:#fff;border-radius:12px;min-width:120px;box-shadow:0 12px 30px rgba(59,38,99,.22);overflow:hidden}
+.lang.open ul{display:block}
+.lang li button{width:100%;text-align:left;background:none;border:0;padding:8px 20px;font:400 .88rem var(--sans);color:var(--ink)}
+.lang li button:hover{background:var(--bg-2);color:var(--saffron-d)}
+header.solid .logo,header.solid .burger{color:var(--plum)}
+header.solid .lang>button{color:var(--plum);border-color:var(--line);background:#fff}
+header:not(.solid) .logo,header:not(.solid) .burger,header:not(.solid) .lang>button{text-shadow:var(--txt-shadow)}
+
+/* ---------- Home: photo shown exactly as it is ---------- */
+#home{
+  --hero-image:url("hero.jpeg");
+  min-height:100svh;display:grid;align-items:end;justify-items:center;text-align:center;color:#fff;
+  padding:0 20px clamp(48px,11vh,96px);
+  position:relative;overflow:hidden;isolation:isolate
+}
+#home::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:var(--hero-image) center/cover no-repeat,radial-gradient(ellipse at 50% 38%,#E8833A 0,#7A3F6B 55%,#2A1A4A 100%)
+}
+#home h1{font-size:clamp(2.4rem,8vw,5rem);font-weight:600;line-height:1.1;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#home p{margin-top:10px;letter-spacing:.25em;font-size:.85rem;text-transform:uppercase;color:#fff;text-shadow:var(--txt-shadow)}
+
+/* ---------- About ---------- */
+#about .wrap{display:grid;grid-template-columns:1fr;gap:clamp(28px,5vw,56px);align-items:start}
+#about h2{margin-bottom:22px}
+#about h3{font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--plum);margin-bottom:16px}
+#about p{color:var(--muted);font-size:1rem}
+#about p::first-letter{float:left;margin:4px 14px 0 0;width:42px;height:42px;line-height:42px;text-align:center;background:var(--saffron);color:#fff;font-size:1.2rem;border-radius:10px}
+.frame{position:relative;border:3px solid var(--gold);border-radius:var(--r);aspect-ratio:1;overflow:hidden;background:var(--plum)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.frame .date{position:absolute;right:12px;bottom:10px;color:#fff;font-size:.78rem;text-shadow:0 1px 4px #000}
+
+/* ---------- Schedule ---------- */
+#schedule{background:var(--bg-2)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(18px,3vw,28px)}
+.cols h3{font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--plum);margin-bottom:16px;text-align:center}
+.box{height:320px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;font-size:.88rem;line-height:1.7}
+.box h4{font-size:.92rem;margin-bottom:6px;color:var(--saffron-d)}
+.box ul{padding-left:18px}
+.box .ev{list-style:none;padding:0}
+.ev li{padding:9px 0;border-bottom:1px solid var(--line)}
+.ev li:last-child{border:0}
+.ev .ed{display:block;color:var(--saffron-d);font-weight:600;font-size:.78rem}
+.cal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:600;color:var(--plum)}
+.cal .top button{background:none;border:0;font-size:1.3rem;padding:0 10px;color:var(--plum)}
+.cal table{width:100%;border-collapse:collapse;font-size:.82rem}
+.cal th{font-weight:500;padding:6px 0;color:var(--muted)}
+.cal td{text-align:center;padding:8px 0}
+.cal td.o{color:#C9BFD0}
+.cal td.e{color:var(--saffron-d);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cal td.t{background:var(--saffron);color:#fff;border-radius:8px}
+
+/* ---------- Gallery: plain photos, click to enlarge ---------- */
+#gallery{padding-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:clamp(12px,2.5vw,28px)}
+.g{display:block;width:100%;height:100%;padding:0;border:0;overflow:hidden;border-radius:var(--r);cursor:zoom-in}
+.g img{width:100%;height:100%;object-fit:cover}
+.g1{background:linear-gradient(135deg,#E9B44C,#B07A2A)}
+.g2{background:linear-gradient(160deg,#7A3F6B,#2A1A4A)}
+.g3{background:linear-gradient(120deg,#E8833A,#B0236B 60%,#3B2663)}
+.g3 img{object-position:70% 50%}
+.g4{grid-column:span 2;background:var(--plum)}
+.g4 img{object-position:50% 55%}
+
+/* ---------- Lightbox ---------- */
+#lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;place-items:center;cursor:zoom-out}
+#lb[open]{display:grid}
+#lb::backdrop{background:rgba(20,10,35,.92)}
+#lb img{width:min(94vw,1100px);height:86vh;object-fit:contain}
+#lb .x{position:absolute;top:16px;right:20px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:1.3rem}
+
+/* ---------- Footer / Contact (5 sections in one row on desktop) ---------- */
+footer{background:linear-gradient(160deg,var(--plum),var(--plum-d));color:#fff;padding:clamp(44px,7vw,64px) 0}
+footer .wrap{display:grid;grid-template-columns:1fr;gap:clamp(26px,4vw,32px)}
+footer h5{font-size:.95rem;text-transform:uppercase;margin-bottom:18px;letter-spacing:.06em;color:var(--gold)}
+footer p,footer li,footer a{font-size:.9rem;color:rgba(255,255,255,.88);text-decoration:none;line-height:1.75}
+footer ul{list-style:none;padding:0}
+footer li{margin-bottom:7px}
+footer a{transition:color .25s}
+footer a:hover{color:var(--gold)}
+footer .outline{display:inline-block;margin-top:16px;border:1.5px solid rgba(255,255,255,.7);padding:7px 18px;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;transition:.25s}
+footer .outline:hover{background:var(--gold);border-color:var(--gold);color:var(--plum-d)}
+.row{display:flex;gap:12px;margin-bottom:16px}
+.row i{font-style:normal;font-size:1.4rem;line-height:1.3;width:28px;flex:none}
+.row p{min-width:0;overflow-wrap:anywhere}
+.soc{display:flex;gap:12px;flex-wrap:wrap}
+.soc a{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center;font-weight:700;transition:.25s}
+.soc a:hover{background:var(--gold);border-color:var(--gold);color:var(--plum-d);transform:translateY(-3px)}
+.map{display:block;width:100%;height:180px;border:0;border-radius:12px;background:#E9E3F3}
+.mapbox .outline{margin-top:12px}
+.copy{background:var(--plum-d);padding:20px 0;text-align:center}
+.copy p{font-size:.82rem;color:rgba(255,255,255,.78);line-height:1.7}
+
+/* ---------- Scroll reveal (text and cards only, never photos) ---------- */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- Tablet ---------- */
+@media (min-width:640px){
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (min-width:760px){
+  #about .wrap{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(190px,22vw,260px)}
+  .g3{grid-row:span 2}
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width:900px){
+  :root{--hdr:76px}
+  .burger{display:none}
+  nav{gap:28px}
+  .links{display:flex;position:static;flex-direction:row;gap:28px;padding:0;background:none;box-shadow:none;border-radius:0}
+  .links a{color:#fff;font-size:.78rem;padding:0;border-radius:0}
+  .links a:hover{background:none;color:var(--gold)}
+  header:not(.solid) .links a{text-shadow:var(--txt-shadow)}
+  header.solid .links a{color:var(--ink)}
+  header.solid .links a:hover{color:var(--saffron-d)}
+  .logo{font-size:2rem}
+}
+@media (min-width:1000px){
+  footer .wrap{grid-template-columns:1.1fr .8fr 1.3fr .85fr 1.2fr;gap:26px;align-items:start}
+  footer p,footer li,footer a{font-size:.85rem}
+  .map{height:170px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap">
+    <a class="logo" href="#home" data-i18n="logo">Shree Krishna</a>
+    <nav aria-label="Main">
+      <div class="links" id="links">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#schedule" data-i18n="nav_fest">Festivals</a>
+        <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </div>
+      <div class="lang" id="lang">
+        <button aria-haspopup="true" aria-expanded="false" aria-label="Change language">🌐 <span id="lc">EN</span></button>
+        <ul>
+          <li><button data-l="EN">English</button></li>
+          <li><button data-l="MR">मराठी</button></li>
+          <li><button data-l="HI">हिन्दी</button></li>
+        </ul>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home">
+  <div><h1 data-i18n="hero_title">Shree Krishna Temple</h1><p data-i18n="hero_sub">॥ Radhe Krishna ॥</p></div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div>
+      <h3 data-i18n="img_day">Image of the day</h3>
+      <div class="frame">
+        <img src="SCS.png" width="600" height="600" loading="lazy" decoding="async" alt="Deity adorned with a golden crown and marigold garlands">
+        <div class="date">13-12-2026</div>
+      </div>
+    </div>
+    <div class="rv">
+      <h2 data-i18n="about_h">About us</h2>
+      <p data-i18n="about_p">S Sarvdyan Shri Chakradhar Swami was a 13th-century saint from Maharashtra. He founded the Mahanubhav Panth in 1267, a devotional path that worships Lord Krishna. He was born Haripaldeva and became a sannyasi (renunciate) while young. His guru was Govinda Prabhu and he spent about twelve years as an ascetic in the Vindhya forests. He taught non-violence, celibacy, renunciation and devotion. He also rejected caste distinctions. Followers remember him as an all-knowing teacher and places he stayed, such as Jalicha Dev, are pilgrimage sites.</p>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <h2 data-i18n="sched_h">Schedule</h2>
+    <div class="cols">
+      <div class="rv">
+        <h3 data-i18n="daily_h">Daily schedule</h3>
+        <div class="box">
+          <h4 data-i18n="timing_h">Daily Temple Timing</h4>
+          <ul>
+            <li data-i18n="t_open">5:00 AM to 10:30 PM (Monday to Sunday)</li>
+            <li data-i18n="t_mangala"><b>Mangala Aarti</b> – 05:30 AM to 06:00 AM</li>
+            <li data-i18n="t_shringar"><b>Shringar Darshan</b> – 08:30 AM to 09:00 AM</li>
+            <li data-i18n="t_raj"><b>Raj Bhog Aarti</b> – 12:30 PM to 12:45 PM</li>
+            <li data-i18n="t_sandhya"><b>Sandhya Aarti</b> – 05:00 PM to 05:30 PM</li>
+            <li data-i18n="t_shayan"><b>Shayan Aarti</b> – 08:00 PM to 09:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rv">
+        <h3 data-i18n="up_h">Upcoming schedule</h3>
+        <div class="box" aria-live="polite"><ul class="ev" id="ev"></ul></div>
+      </div>
+      <div class="rv">
+        <h3 data-i18n="year_h">Yearly schedule</h3>
+        <div class="box cal">
+          <div class="top"><button id="prev" aria-label="Previous month">‹</button><span id="mt" aria-live="polite"></span><button id="next" aria-label="Next month">›</button></div>
+          <table><thead><tr id="wd"></tr></thead><tbody id="cb"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2 data-i18n="gal_h">Gallery</h2>
+    <div class="grid" id="grid">
+      <button class="g g1" aria-label="View photo 1 larger"><img src="js.jpeg" loading="lazy" decoding="async" alt="Temple gallery photo 1" onerror="this.remove()"></button>
+      <button class="g g2" aria-label="View photo 2 larger"><img src="js2.png" loading="lazy" decoding="async" alt="Temple gallery photo 2" onerror="this.remove()"></button>
+      <button class="g g3" aria-label="View entrance photo larger"><img src="Entrence.jpeg" loading="lazy" decoding="async" alt="Temple entrance" onerror="this.remove()"></button>
+      <button class="g g4" aria-label="View temple view larger"><img src="js2.png" loading="lazy" decoding="async" alt="Temple view" onerror="this.remove()"></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="lb" aria-label="Image viewer">
+  <button class="x" aria-label="Close">✕</button>
+  <img id="lbi" alt="">
+</dialog>
+
+<!-- CONTACT PAGE: About | Links | Get in touch | Connect with us | Find us -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <h5 data-i18n="f_about_h">About us</h5>
+      <p data-i18n="f_about_p">Shree Shetra Jalichadeo Sanstan is a place of pride, inspiration and devotion for the community.</p>
+      <a class="outline" href="#about" data-i18n="f_about_btn">About us</a>
+    </div>
+    <div class="rv">
+      <h5 data-i18n="f_links_h">Links</h5>
+      <ul>
+        <li><a href="#about" data-i18n="nav_about">About</a></li>
+        <li><a href="#schedule" data-i18n="l_sched">Temple Schedule</a></li>
+        <li><a href="#schedule" data-i18n="nav_fest">Festivals</a></li>
+        <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="rv">
+      <h5 data-i18n="f_touch_h">Get in touch</h5>
+      <div class="row"><i aria-hidden="true">⌂</i><p><a href="https://www.google.com/maps/place/Shri+Chakradhar+Swami+Mandir+,+Jalichadeo/@20.5371153,75.9707742,120m/data=!3m1!1e3!4m14!1m7!3m6!1s0x3bd989e9e19ed5d1:0x69bff408844ee00c!2sHX45%2BQ43,+Jalicha+Dev,+Maharashtra!3b1!8m2!3d20.5568875!4d75.9577969!3m5!1s0x3bd989ea5d5e6f01:0xc06f1c55580e6e97!8m2!3d20.5369294!4d75.971092!16s%2Fg%2F11xf9b6td?hl=en-US&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" data-i18n="f_addr">Jalichadeo Sanstan, Ajintha-Buldana Road, Buldana, Maharashtra, India 431132</a></p></div>
+      <div class="row"><i aria-hidden="true">☎</i><p><span data-i18n="f_office">Temple Office</span><br><a href="tel:+919881373700">+91 9881373700</a><br><a href="tel:+919881373879">+91 9881373879</a></p></div>
+      <div class="row"><i aria-hidden="true">✉</i><p><a href="mailto:Jalichadeosanstan@gmail.com">Jalichadeosanstan@gmail.com</a></p></div>
+    </div>
+    <div class="rv">
+      <h5 data-i18n="f_conn_h">Connect with us</h5>
+      <!-- Replace each href="#" with your real social media link -->
+      <div class="soc">
+        <a href="#" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a href="#" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+        <a href="#" target="_blank" rel="noopener" aria-label="X">X</a>
+        <a href="#" target="_blank" rel="noopener" aria-label="Pinterest">P</a>
+        <a href="#" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+      </div>
+    </div>
+    <div class="mapbox rv">
+      <h5 data-i18n="f_map_h">Find us</h5>
+      <iframe class="map" title="Shri Chakradhar Swami Mandir, Jalichadeo – location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        src="https://www.google.com/maps?q=20.5369294,75.971092&z=17&output=embed"></iframe>
+      <a class="outline" href="https://www.google.com/maps/place/Shri+Chakradhar+Swami+Mandir+,+Jalichadeo/@20.5371153,75.9707742,120m/data=!3m1!1e3!4m14!1m7!3m6!1s0x3bd989e9e19ed5d1:0x69bff408844ee00c!2sHX45%2BQ43,+Jalicha+Dev,+Maharashtra!3b1!8m2!3d20.5568875!4d75.9577969!3m5!1s0x3bd989ea5d5e6f01:0xc06f1c55580e6e97!8m2!3d20.5369294!4d75.971092!16s%2Fg%2F11xf9b6td?hl=en-US&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" data-i18n="f_map_btn">Open in Google Maps</a>
+    </div>
+  </div>
+</footer>
+<div class="copy"><div class="wrap"><p data-i18n="copy">Designed &amp; Built by AA © Copyright 2026 Shri Shetra Jalichadeo Sanstan. All Rights Reserved.</p></div></div>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+
+const I18N={
+ EN:{no_ev:'No upcoming events right now.'},
+ MR:{
+  logo:"श्री कृष्ण",nav_about:"आमच्याबद्दल",nav_fest:"उत्सव",nav_gallery:"गॅलरी",nav_contact:"संपर्क",
+  hero_title:"श्री कृष्ण मंदिर",hero_sub:"॥ राधे कृष्ण ॥",img_day:"आजचे चित्र",about_h:"आमच्याबद्दल",
+  about_p:"सर्वज्ञ श्री चक्रधर स्वामी हे महाराष्ट्रातील १३व्या शतकातील संत होते. त्यांनी १२६७ मध्ये महानुभाव पंथाची स्थापना केली, हा भगवान श्रीकृष्णाची उपासना करणारा भक्तिमार्ग आहे. त्यांचा जन्म हरपाळदेव म्हणून झाला आणि तरुण वयातच ते संन्यासी झाले. गोविंद प्रभू हे त्यांचे गुरू होते आणि त्यांनी सुमारे बारा वर्षे विंध्य जंगलांत तपस्वी म्हणून घालवली. त्यांनी अहिंसा, ब्रह्मचर्य, त्याग आणि भक्ती शिकवली. त्यांनी जातिभेदही नाकारला. अनुयायी त्यांना सर्वज्ञ गुरू मानतात आणि त्यांचे वास्तव्य असलेली ठिकाणे, जसे जाळीचा देव, तीर्थक्षेत्रे आहेत.",
+  sched_h:"वेळापत्रक",daily_h:"दैनिक वेळापत्रक",timing_h:"दैनिक मंदिर वेळ",
+  t_open:"सकाळी ५:०० ते रात्री १०:३० (सोमवार ते रविवार)",
+  t_mangala:"<b>मंगल आरती</b> – सकाळी ०५:३० ते ०६:००",
+  t_shringar:"<b>शृंगार दर्शन</b> – सकाळी ०८:३० ते ०९:००",
+  t_raj:"<b>राजभोग आरती</b> – दुपारी १२:३० ते १२:४५",
+  t_sandhya:"<b>संध्या आरती</b> – सायंकाळी ०५:०० ते ०५:३०",
+  t_shayan:"<b>शयन आरती</b> – रात्री ०८:०० ते ०९:००",
+  up_h:"आगामी कार्यक्रम",year_h:"वार्षिक वेळापत्रक",no_ev:"सध्या कोणतेही आगामी कार्यक्रम नाहीत.",
+  gal_h:"गॅलरी",
+  f_about_h:"आमच्याबद्दल",f_about_p:"श्री क्षेत्र जाळीचादेव संस्थान हे समाजासाठी अभिमान, प्रेरणा आणि भक्तीचे स्थान आहे.",
+  f_about_btn:"आमच्याबद्दल",f_links_h:"दुवे",l_sched:"मंदिर वेळापत्रक",f_touch_h:"संपर्क साधा",
+  f_addr:"जाळीचादेव संस्थान, अजिंठा-बुलढाणा रोड, बुलढाणा, महाराष्ट्र, भारत ४३११३२",
+  f_office:"मंदिर कार्यालय",f_conn_h:"आमच्याशी जोडा",
+  f_map_h:"आम्हाला शोधा",f_map_btn:"गुगल मॅप्समध्ये उघडा",
+  copy:"रचना व निर्मिती: AA © कॉपीराइट २०२६ श्री क्षेत्र जाळीचादेव संस्थान. सर्व हक्क राखीव."
+ },
+ HI:{
+  logo:"श्री कृष्ण",nav_about:"हमारे बारे में",nav_fest:"उत्सव",nav_gallery:"गैलरी",nav_contact:"संपर्क",
+  hero_title:"श्री कृष्ण मंदिर",hero_sub:"॥ राधे कृष्ण ॥",img_day:"आज की छवि",about_h:"हमारे बारे में",
+  about_p:"सर्वज्ञ श्री चक्रधर स्वामी महाराष्ट्र के 13वीं सदी के संत थे। उन्होंने 1267 में महानुभाव पंथ की स्थापना की, जो भगवान श्रीकृष्ण की उपासना करने वाला भक्ति मार्ग है। उनका जन्म हरपालदेव के रूप में हुआ और युवावस्था में ही वे संन्यासी बन गए। गोविंद प्रभु उनके गुरु थे और उन्होंने लगभग बारह वर्ष विंध्य के जंगलों में तपस्वी के रूप में बिताए। उन्होंने अहिंसा, ब्रह्मचर्य, त्याग और भक्ति की शिक्षा दी। उन्होंने जाति-भेद को भी अस्वीकार किया। अनुयायी उन्हें सर्वज्ञ गुरु मानते हैं और उनके ठहरने के स्थान, जैसे जाळीचा देव, तीर्थस्थल हैं।",
+  sched_h:"कार्यक्रम सूची",daily_h:"दैनिक समय-सारणी",timing_h:"मंदिर का दैनिक समय",
+  t_open:"सुबह 5:00 से रात 10:30 तक (सोमवार से रविवार)",
+  t_mangala:"<b>मंगला आरती</b> – सुबह 05:30 से 06:00",
+  t_shringar:"<b>श्रृंगार दर्शन</b> – सुबह 08:30 से 09:00",
+  t_raj:"<b>राजभोग आरती</b> – दोपहर 12:30 से 12:45",
+  t_sandhya:"<b>संध्या आरती</b> – शाम 05:00 से 05:30",
+  t_shayan:"<b>शयन आरती</b> – रात 08:00 से 09:00",
+  up_h:"आगामी कार्यक्रम",year_h:"वार्षिक कार्यक्रम",no_ev:"अभी कोई आगामी कार्यक्रम नहीं है।",
+  gal_h:"गैलरी",
+  f_about_h:"हमारे बारे में",f_about_p:"श्री क्षेत्र जाळीचादेव संस्थान समाज के लिए गर्व, प्रेरणा और भक्ति का स्थान है।",
+  f_about_btn:"हमारे बारे में",f_links_h:"लिंक",l_sched:"मंदिर समय-सारणी",f_touch_h:"संपर्क करें",
+  f_addr:"जाळीचादेव संस्थान, अजिंठा-बुलढाणा रोड, बुलढाणा, महाराष्ट्र, भारत 431132",
+  f_office:"मंदिर कार्यालय",f_conn_h:"हमसे जुड़ें",
+  f_map_h:"हमें खोजें",f_map_btn:"गूगल मैप्स में खोलें",
+  copy:"डिज़ाइन व निर्माण: AA © कॉपीराइट 2026 श्री क्षेत्र जाळीचादेव संस्थान। सर्वाधिकार सुरक्षित।"
+ }
+};
+const LOC={EN:'en',MR:'mr',HI:'hi'};
+
+/* EDIT: sample events */
+const events=[
+ {d:'2026-12-31',t:{EN:'Year-End Kirtan',MR:'वर्षअखेर कीर्तन',HI:'वर्षांत कीर्तन'}},
+ {d:'2027-01-14',t:{EN:'Makar Sankranti Pooja',MR:'मकर संक्रांती पूजा',HI:'मकर संक्रांति पूजा'}},
+ {d:'2027-03-06',t:{EN:'Holi Utsav',MR:'होळी उत्सव',HI:'होली उत्सव'}},
+ {d:'2027-08-25',t:{EN:'Shri Krishna Janmashtami',MR:'श्रीकृष्ण जन्माष्टमी',HI:'श्रीकृष्ण जन्माष्टमी'}}
+].map(e=>({...e,ts:new Date(e.d+'T00:00:00').getTime()})).sort((a,b)=>a.ts-b.ts);
+const evKeys=new Set(events.map(e=>e.d));
+
+const pad=n=>String(n).padStart(2,'0');
+const key=(yy,mm,dd)=>`${yy}-${pad(mm+1)}-${pad(dd)}`;
+const now=new Date();
+const todayKey=key(now.getFullYear(),now.getMonth(),now.getDate());
+const todayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+let y=now.getFullYear(),m=now.getMonth();
+let LANG=store.get('lang');if(!I18N[LANG])LANG='EN';
+
+const i18n=[...document.querySelectorAll('[data-i18n]')];
+i18n.forEach(el=>el.dataset.en=el.innerHTML);
+
+/* Header, menus */
+const header=$('top'),lg=$('lang'),lgBtn=lg.firstElementChild,links=$('links'),burger=$('burger');
+let solid=false;
+const onScroll=()=>{const s=scrollY>60;if(s!==solid){solid=s;header.classList.toggle('solid',s)}};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+lgBtn.onclick=()=>lgBtn.setAttribute('aria-expanded',lg.classList.toggle('open'));
+burger.onclick=()=>burger.setAttribute('aria-expanded',links.classList.toggle('open'));
+lg.querySelector('ul').onclick=e=>{const b=e.target.closest('[data-l]');if(b){setLang(b.dataset.l);lg.classList.remove('open');lgBtn.setAttribute('aria-expanded','false')}};
+document.addEventListener('click',e=>{
+  if(e.target.closest('a[href="#"]'))e.preventDefault();
+  if(!e.target.closest('#lang')){lg.classList.remove('open');lgBtn.setAttribute('aria-expanded','false')}
+  if(!e.target.closest('#burger')){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}
+});
+
+/* Calendar */
+const weekdays=()=>{$('wd').innerHTML=[0,1,2,3,4,5,6].map(i=>`<th>${new Date(2023,0,1+i).toLocaleDateString(LOC[LANG],{weekday:'short'})}</th>`).join('')};
+function cal(){
+  $('mt').textContent=new Date(y,m).toLocaleString(LOC[LANG],{month:'long',year:'numeric'});
+  const f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),p=new Date(y,m,0).getDate(),c=[];
+  for(let i=f-1;i>=0;i--)c.push(`<td class="o">${p-i}</td>`);
+  for(let i=1;i<=n;i++){
+    const k=key(y,m,i),cls=(evKeys.has(k)?'e ':'')+(k===todayKey?'t':'');
+    c.push(`<td${cls?` class="${cls.trim()}"`:''}>${i}</td>`);
+  }
+  for(let i=1;c.length%7;i++)c.push(`<td class="o">${i}</td>`);
+  let r='';
+  for(let i=0;i<c.length;i+=7)r+=`<tr>${c.slice(i,i+7).join('')}</tr>`;
+  $('cb').innerHTML=r;
+}
+const shift=k=>{m+=k;if(m<0){m=11;y--}else if(m>11){m=0;y++}cal()};
+$('prev').onclick=()=>shift(-1);
+$('next').onclick=()=>shift(1);
+
+/* Upcoming events */
+function renderEvents(){
+  const fmt=new Intl.DateTimeFormat(LOC[LANG],{day:'numeric',month:'short',year:'numeric'});
+  const list=events.filter(e=>e.ts>=todayStart).slice(0,5);
+  $('ev').innerHTML=list.length
+    ?list.map(e=>`<li><span class="ed">${fmt.format(e.ts)}</span>${e.t[LANG]||e.t.EN}</li>`).join('')
+    :`<li>${I18N[LANG].no_ev||I18N.EN.no_ev}</li>`;
+}
+
+/* Language */
+function setLang(l){
+  LANG=l;store.set('lang',l);
+  document.documentElement.lang=LOC[l];
+  $('lc').textContent=l;
+  const dict=I18N[l];
+  for(const el of i18n)el.innerHTML=dict[el.dataset.i18n]??el.dataset.en;
+  weekdays();cal();renderEvents();
+}
+
+/* Lightbox: click any photo to enlarge, click anywhere to close */
+const lb=$('lb'),lbi=$('lbi');
+$('grid').addEventListener('click',e=>{
+  const img=e.target.closest('.g')?.querySelector('img');
+  if(!img)return;
+  lbi.src=img.currentSrc||img.src;lbi.alt=img.alt;lb.showModal();
+});
+lb.addEventListener('click',()=>lb.close());
+
+/* Scroll reveal (text and cards only) */
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+
+setLang(LANG);
+})();
+</script>
+</body>
+</html>
